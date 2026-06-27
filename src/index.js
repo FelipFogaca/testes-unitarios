@@ -1,0 +1,14 @@
+import express from "express"
+import router from "./router/exercicios.js"
+
+const app = express()
+app.use(express.json())
+
+app.use('/api', router)
+
+if (process.env.NODE_ENV !== "test") {
+    app.listen(3000, () => {
+        console.log("Servidor rodando na porta 3000");
+    });
+}
+export default app
